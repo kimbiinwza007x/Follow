@@ -14,8 +14,28 @@
   --danger-text: #791f1f;
   --default-bg: #eee;
   --default-text: #444;
+  --coral-bg: #fde3d8;
+  --coral-text: #b3541e;
+  --blue-bg: #dceaf9;
+  --blue-text: #1c4d80;
+  --purple-bg: #ece3f9;
+  --purple-text: #5a3a91;
+  --orange-bg: #fde9cf;
+  --orange-text: #96550a;
+  --gray-bg: #e4e3de;
+  --gray-text: #57564f;
+  --blood-bg: #7a0c14;
+  --blood-text: #ffffff;
   --hover-bg: #faf9f5;
   --radius: 8px;
+  --cal-surface: #ffffff;
+  --cal-select-bg: #f3f4f6;
+  --cal-grad-from: #f3f4f6;
+  --cal-days-bg: #ffffff;
+  --cal-muted: #c5c8ca;
+  --cal-hover: #ededed;
+  --cal-selected-bg: #ffeaec;
+  --cal-selected-text: #ff374b;
 }
 
 :root[data-theme="dark"] {
@@ -34,7 +54,27 @@
   --danger-text: #ff9a9a;
   --default-bg: #3a3934;
   --default-text: #d3d1c7;
+  --coral-bg: #3a2318;
+  --coral-text: #ff9c66;
+  --blue-bg: #16273a;
+  --blue-text: #8ec2ff;
+  --purple-bg: #271c3a;
+  --purple-text: #c9a6ff;
+  --orange-bg: #3a2a10;
+  --orange-text: #ffbf6b;
+  --gray-bg: #3a3934;
+  --gray-text: #c7c5ba;
+  --blood-bg: #4a0a10;
+  --blood-text: #ff9a9a;
   --hover-bg: #2e2d27;
+  --cal-surface: #26251f;
+  --cal-select-bg: #33322c;
+  --cal-grad-from: #201f1b;
+  --cal-days-bg: #26251f;
+  --cal-muted: #6b6a63;
+  --cal-hover: #33322c;
+  --cal-selected-bg: #3a1f22;
+  --cal-selected-text: #ff8a95;
 }
 
 * { box-sizing: border-box; }
@@ -108,6 +148,9 @@ button:disabled { opacity: 0.6; cursor: not-allowed; }
 .card.warning .value, .card.warning .label { color: var(--warning-text); }
 .card.danger { background: var(--danger-bg); }
 .card.danger .value, .card.danger .label { color: var(--danger-text); }
+.card.coral { background: var(--coral-bg); }
+.card.coral .value, .card.coral .label { color: var(--coral-text); }
+
 
 .filters {
   display: flex;
@@ -139,10 +182,16 @@ tbody tr { border-bottom: 1px solid var(--border); }
 tbody tr:last-child { border-bottom: none; }
 tbody tr:hover { background: var(--hover-bg); }
 
-.badge { font-size: 12px; padding: 3px 10px; border-radius: var(--radius); display: inline-block; }
-.badge.success { background: var(--success-bg); color: var(--success-text); }
-.badge.warning { background: var(--warning-bg); color: var(--warning-text); }
-.badge.default { background: var(--default-bg); color: var(--default-text); }
+.badge { font-size: 12px; padding: 3px 10px; border-radius: var(--radius); display: inline-block; border: 1px solid transparent; }
+.badge.success { background: var(--success-bg); color: var(--success-text); border-color: var(--success-text); }
+.badge.warning { background: var(--warning-bg); color: var(--warning-text); border-color: var(--warning-text); }
+.badge.default { background: var(--default-bg); color: var(--default-text); border-color: var(--border); }
+.badge.coral { background: var(--coral-bg); color: var(--coral-text); border-color: var(--coral-text); }
+.badge.blue { background: var(--blue-bg); color: var(--blue-text); border-color: var(--blue-text); }
+.badge.purple { background: var(--purple-bg); color: var(--purple-text); border-color: var(--purple-text); }
+.badge.orange { background: var(--orange-bg); color: var(--orange-text); border-color: var(--orange-text); }
+.badge.gray { background: var(--gray-bg); color: var(--gray-text); border-color: var(--gray-text); }
+.badge.blood { background: var(--blood-bg); color: var(--blood-text); border-color: var(--blood-text); }
 
 .row-actions button { padding: 4px 8px; font-size: 12px; margin-right: 4px; }
 
@@ -196,11 +245,17 @@ tbody tr:hover { background: var(--hover-bg); }
   background: var(--default-bg);
   color: var(--default-text);
 }
-.pill-chevron { font-size: 10px; line-height: 1; }
+
 .pill.success { background: var(--success-bg); color: var(--success-text); }
 .pill.warning { background: var(--warning-bg); color: var(--warning-text); }
 .pill.danger { background: var(--danger-bg); color: var(--danger-text); }
 .pill.default { background: var(--default-bg); color: var(--default-text); }
+.pill.coral { background: var(--coral-bg); color: var(--coral-text); }
+.pill.blue { background: var(--blue-bg); color: var(--blue-text); }
+.pill.purple { background: var(--purple-bg); color: var(--purple-text); }
+.pill.orange { background: var(--orange-bg); color: var(--orange-text); }
+.pill.gray { background: var(--gray-bg); color: var(--gray-text); }
+.pill.blood { background: var(--blood-bg); color: var(--blood-text); }
 
 .modal-overlay {
   display: none;
@@ -263,7 +318,8 @@ tbody tr:hover { background: var(--hover-bg); }
   max-width: 100%;
 }
 .calendar select {
-  background-color: #f3f4f6;
+  background-color: var(--cal-select-bg);
+  color: var(--text);
   padding: 12px 34px 12px 16px;
   font-weight: 700;
   font-size: 1rem;
@@ -280,7 +336,7 @@ tbody tr:hover { background: var(--hover-bg); }
 }
 .calendar__opts,
 .calendar__buttons {
-  background-color: var(--surface-2, #fff);
+  background-color: var(--cal-surface);
   display: grid;
   grid-template-columns: 1fr 1fr;
   column-gap: 15px;
@@ -294,10 +350,10 @@ tbody tr:hover { background: var(--hover-bg); }
   padding: 20px var(--side-padding);
 }
 .calendar__body {
-  background-image: linear-gradient(to bottom, #f3f4f6, #fff);
+  background-image: linear-gradient(to bottom, var(--cal-grad-from), var(--cal-surface));
 }
 .calendar__days {
-  background-color: #fff;
+  background-color: var(--cal-days-bg);
   padding: 0 var(--side-padding) 10px;
   display: grid;
   grid-template-columns: repeat(7, 1fr);
@@ -306,7 +362,7 @@ tbody tr:hover { background: var(--hover-bg); }
   text-align: center;
   font-weight: 700;
   font-size: 1.02rem;
-  color: #c5c8ca;
+  color: var(--cal-muted);
 }
 .calendar__dates {
   padding: 10px var(--side-padding);
@@ -322,6 +378,7 @@ tbody tr:hover { background: var(--hover-bg); }
   font-size: 1.02rem;
   cursor: pointer;
   position: relative;
+  color: var(--text);
 }
 .calendar__date::before {
   content: "";
@@ -336,17 +393,17 @@ tbody tr:hover { background: var(--hover-bg); }
   transition: background-color 0.3s ease;
 }
 .calendar__date:not(.calendar__date--selected):not(.calendar__date--grey):hover::before {
-  background-color: #ededed;
+  background-color: var(--cal-hover);
 }
 .calendar__date--grey {
-  color: #c5c8ca;
+  color: var(--cal-muted);
   cursor: not-allowed;
 }
 .calendar__date--selected {
-  color: #ff374b;
+  color: var(--cal-selected-text);
 }
 .calendar__date--selected::before {
-  background-color: #ffeaec;
+  background-color: var(--cal-selected-bg);
   border-radius: 0px;
 }
 .calendar__date--first-date::before {
@@ -381,7 +438,7 @@ tbody tr:hover { background: var(--hover-bg); }
   content: "";
   position: absolute;
   height: 90%;
-  background-color: #ffeaec;
+  background-color: var(--cal-selected-bg);
   width: 100%;
   top: 50%;
   right: 50%;
@@ -407,7 +464,7 @@ tbody tr:hover { background: var(--hover-bg); }
   padding: 15px 20px;
 }
 .calendar__button--grey {
-  background-color: #f3f4f6;
+  background-color: var(--cal-select-bg);
   color: var(--text);
 }
 .calendar__button--primary {

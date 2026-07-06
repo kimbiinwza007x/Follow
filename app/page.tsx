@@ -7,11 +7,26 @@ import ThemeToggle from './components/ThemeToggle';
 
 const EMPTY_FORM = HEADERS.reduce((acc, h) => ({ ...acc, [h]: '' }), {} as TaskInput);
 
+const POLL_INTERVAL_MS = 15000;
+
 function badgeClass(status: string) {
   if (status === 'เสร็จสมบูรณ์') return 'success';
   if (status === 'กำลังดำเนินการ') return 'warning';
+  if (status === 'ยังไม่เริ่ม') return 'coral';
   return 'default';
 }
+
+
+function badgexClass(status: string) {
+  if (status === 'ตอบแล้ว') return 'success';
+  if (status === 'ตอบรับทราบแล้ว') return 'warning';
+  if (status === 'ยังไม่ตอบ') return 'blood';
+  if (status === 'โทรแล้ว') return 'blue';
+  if (status === 'เราตอบให้แล้ว') return 'purple';
+  if (status === 'รอหน่วยงานตอบ') return 'orange';
+  return 'gray';
+}
+
 
 function pillClass(value: string): string {
   if (!value) return 'default';
@@ -53,8 +68,8 @@ export default function DashboardPage() {
   const [newPersonText, setNewPersonText] = useState('');
   const [newTopicText, setNewTopicText] = useState('');
 
-  async function loadTasks() {
-    setStatus('กำลังโหลดข้อมูล...');
+  async function loadTasks(silent = false) {
+    if (!silent) setStatus('กำลังโหลดข้อมูล...');
     try {
       const res = await fetch('/api/tasks');
       const data = await res.json();
@@ -70,6 +85,13 @@ export default function DashboardPage() {
   useEffect(() => {
     loadTasks();
   }, []);
+
+  useEffect(() => {
+    const id = setInterval(() => {
+      if (!modalOpen) loadTasks(true);
+    }, POLL_INTERVAL_MS);
+    return () => clearInterval(id);
+  }, [modalOpen]);
 
   const statusOptions = useMemo(
     () => [...new Set(tasks.map((t) => t['สถานะ']).filter(Boolean))],
@@ -251,7 +273,7 @@ export default function DashboardPage() {
         </div>
         <div className="topbar-actions">
           <ThemeToggle />
-          <button onClick={loadTasks}>รีเฟรชข้อมูล</button>
+          <button onClick={() => loadTasks()}>รีเฟรชข้อมูล</button>
           <button className="primary" onClick={openAddModal}>+ เพิ่มงาน</button>
         </div>
       </header>
@@ -308,7 +330,7 @@ export default function DashboardPage() {
                 <td>{t['หน่วยงาน']}</td>
                 <td>{t['หัวข้อ']}</td>
                 <td><span className={`badge ${badgeClass(t['สถานะ'])}`}>{t['สถานะ']}</span></td>
-                <td>{t['ตอบหรือยัง']}</td>
+                <td><span className={`badge ${badgexClass(t['ตอบหรือยัง'])}`}>{t['ตอบหรือยัง']}</span></td>
                 <td>{t['ผู้รับผิดชอบ']}</td>
                 <td>{t['วันที่']}</td>
                 <td className="row-actions">
@@ -327,13 +349,13 @@ export default function DashboardPage() {
           <div className="task-card" key={t.rowIndex}>
             <div className="task-card-top">
               <p className="task-card-org">{t['หน่วยงาน']}</p>
-              {t['ตอบหรือยัง'] && <span className={`pill ${pillClass(t['ตอบหรือยัง'])}`}>{t['ตอบหรือยัง']}<span className="pill-chevron">▾</span></span>}
+              {t['ตอบหรือยัง'] && <span className={`pill ${badgexClass(t['ตอบหรือยัง'])}`}>{t['ตอบหรือยัง']}</span>}
             </div>
             <p className="task-card-topic">{t['หัวข้อ']}</p>
             <div className="pill-row">
-              {t['สถานะ'] && <span className={`pill ${pillClass(t['สถานะ'])}`}>{t['สถานะ']}<span className="pill-chevron">▾</span></span>}
-              {t['การติดตามในไลน์'] && <span className={`pill ${pillClass(t['การติดตามในไลน์'])}`}>{t['การติดตามในไลน์']}<span className="pill-chevron">▾</span></span>}
-              {t['Monthly'] && <span className={`pill ${pillClass(t['Monthly'])}`}>{t['Monthly']}<span className="pill-chevron">▾</span></span>}
+              {t['สถานะ'] && <span className={`pill ${badgeClass(t['สถานะ'])}`}>{t['สถานะ']}</span>}
+              {t['การติดตามในไลน์'] && <span className={`pill ${pillClass(t['การติดตามในไลน์'])}`}>{t['การติดตามในไลน์']}</span>}
+              {t['Monthly'] && <span className={`pill ${pillClass(t['Monthly'])}`}>{t['Monthly']}</span>}
             </div>
             <div className="task-card-bottom">
               <span className="muted">{t['ผู้รับผิดชอบ']}{t['ผู้รับผิดชอบ'] && t['วันที่'] ? ' · ' : ''}{t['วันที่']}</span>
