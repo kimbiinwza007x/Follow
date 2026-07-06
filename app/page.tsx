@@ -246,7 +246,7 @@ export default function DashboardPage() {
     <div className="page">
       <header className="topbar">
         <div>
-          <h1>Dashboard ติดตามงาน</h1>
+          <h1>Dashboard ติดตามงาน By Scott</h1>
           <p className="muted">{status}</p>
         </div>
         <div className="topbar-actions">
