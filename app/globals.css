@@ -1,3 +1,4 @@
+/* ตัวแปรสี/ระยะห่างของทั้งเว็บ (โหมดสว่าง) — เปลี่ยนสีธีมทั้งหมดได้จากตรงนี้ที่เดียว */
 :root {
   color-scheme: light;
   --bg: #f5f4ef;
@@ -38,6 +39,8 @@
   --cal-selected-text: #ff374b;
 }
 
+/* ค่าเดียวกันแต่สำหรับโหมดมืด — ถูกสลับใช้เมื่อ <html> มี attribute data-theme="dark"
+   (ThemeToggle.tsx เป็นคนตั้งค่านี้ตอนกดปุ่มสลับธีม) */
 :root[data-theme="dark"] {
   color-scheme: dark;
   --bg: #1a1a18;
@@ -77,6 +80,7 @@
   --cal-selected-text: #ff8a95;
 }
 
+/* รีเซ็ตพื้นฐาน + ฟอนต์/สีพื้นหลังของทั้งเว็บ */
 * { box-sizing: border-box; }
 
 html, body {
@@ -128,6 +132,7 @@ button.primary {
 button.primary:hover { opacity: 0.92; }
 button:disabled { opacity: 0.6; cursor: not-allowed; }
 
+/* การ์ดสรุปตัวเลข 4 ช่องด้านบนหน้า (งานทั้งหมด/เสร็จ/กำลังทำ/ยังไม่ตอบ) */
 .summary {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
@@ -152,6 +157,7 @@ button:disabled { opacity: 0.6; cursor: not-allowed; }
 .card.coral .value, .card.coral .label { color: var(--coral-text); }
 
 
+/* แถวตัวกรอง (สถานะ/ตอบหรือยัง/ผู้รับผิดชอบ/ค้นหา/ช่วงวันที่) เหนือตาราง */
 .filters {
   display: flex;
   gap: 8px;
@@ -168,6 +174,48 @@ button:disabled { opacity: 0.6; cursor: not-allowed; }
 }
 .filters input { flex: 1; min-width: 200px; }
 
+/* ตัวกรองแบบ slicer (MultiSelectFilter.tsx) — ปุ่ม dropdown ที่กดแล้วเด้งกล่อง checkbox
+   ลงมาติดกับปุ่ม (ไม่ใช่ popup กลางจอ) ใช้คลาสแยกเฉพาะ (slicer-*) ไม่ปนกับที่อื่น */
+.slicer { position: relative; }
+.slicer-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 160px;
+}
+.slicer-chevron { font-size: 10px; color: var(--text-muted); }
+.slicer-panel {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 220px;
+  max-height: 280px;
+  overflow-y: auto;
+  padding: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+.slicer-item {
+  display: flex;
+  flex-direction: row !important;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--text);
+  white-space: nowrap;
+}
+.slicer-panel .slicer-item input { flex: none; width: auto; min-width: 0; margin: 0; padding: 0; }
+.slicer-item span { flex: none; }
+.slicer-clear { align-self: flex-start; padding: 4px 10px; font-size: 12px; margin-top: 2px; }
+
+/* ตารางข้อมูล (เดสก์ท็อป/แท็บเล็ต) — ซ่อนบนมือถือ ให้ .card-list โชว์แทน */
 .table-wrap {
   background: var(--surface);
   border: 1px solid var(--border);
@@ -182,6 +230,8 @@ tbody tr { border-bottom: 1px solid var(--border); }
 tbody tr:last-child { border-bottom: none; }
 tbody tr:hover { background: var(--hover-bg); }
 
+/* ป้ายสี (badge) ในตาราง — ชื่อคลาสต้องตรงกับที่ badgeClass()/badgexClass()
+   ใน page.tsx คืนค่ามา (success/warning/default/coral/blue/purple/orange/gray/blood) */
 .badge { font-size: 12px; padding: 3px 10px; border-radius: var(--radius); display: inline-block; border: 1px solid transparent; }
 .badge.success { background: var(--success-bg); color: var(--success-text); border-color: var(--success-text); }
 .badge.warning { background: var(--warning-bg); color: var(--warning-text); border-color: var(--warning-text); }
@@ -195,6 +245,8 @@ tbody tr:hover { background: var(--hover-bg); }
 
 .row-actions button { padding: 4px 8px; font-size: 12px; margin-right: 4px; }
 
+/* รายการแบบการ์ด (มือถือ) — เป็นคนละ element กับตาราง แต่ใช้ข้อมูลชุดเดียวกัน
+   ปกติซ่อนอยู่ (display: none) จะโชว์ก็ต่อเมื่อจอแคบกว่า 640px (ดู media query ท้ายไฟล์) */
 .card-list { display: none; flex-direction: column; gap: 8px; }
 .task-card {
   background: var(--surface);
@@ -233,6 +285,7 @@ tbody tr:hover { background: var(--hover-bg); }
 .task-card-actions { display: flex; gap: 4px; flex-shrink: 0; }
 .task-card-actions button { padding: 4px 8px; font-size: 12px; }
 
+/* pill = ป้ายสีทรงยาวมนบนการ์ดมือถือ (เทียบเท่า .badge บนตาราง แต่ทรงกลมกว่า) */
 .pill-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
 .pill {
   display: inline-flex;
@@ -257,6 +310,8 @@ tbody tr:hover { background: var(--hover-bg); }
 .pill.gray { background: var(--gray-bg); color: var(--gray-text); }
 .pill.blood { background: var(--blood-bg); color: var(--blood-text); }
 
+/* กล่อง overlay ทึบแสงเต็มจอ ใช้ทั้งฟอร์มเพิ่ม/แก้ไขงาน และป็อบอัปปฏิทินเลือกวันที่
+   ปกติซ่อนอยู่ (display: none) โชว์เมื่อมีคลาส .open ต่อท้าย */
 .modal-overlay {
   display: none;
   position: fixed;
@@ -289,6 +344,7 @@ tbody tr:hover { background: var(--hover-bg); }
 }
 .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 8px; }
 
+/* กล่องรวม checkbox รายชื่อ "ผู้รับผิดชอบ" ในฟอร์มเพิ่ม/แก้ไขงาน */
 .checkbox-group {
   display: flex;
   flex-wrap: wrap;
@@ -297,6 +353,8 @@ tbody tr:hover { background: var(--hover-bg); }
   border: 1px solid var(--border);
   border-radius: var(--radius);
   background: var(--bg);
+  max-width: 100%;
+  overflow-x: auto;
 }
 .checkbox-item {
   display: flex;
@@ -305,11 +363,14 @@ tbody tr:hover { background: var(--hover-bg); }
   gap: 4px;
   font-size: 13px;
   color: var(--text);
+  white-space: nowrap;
 }
 .checkbox-item input { width: auto; padding: 0; }
 .add-person-row { display: flex; gap: 6px; margin-top: 6px; }
 .add-person-row input { flex: 1; }
 
+/* สไตล์ป็อบอัปเลือกช่วงวันที่ (DateRangePicker.tsx) — ปรับจากดีไซน์ CodePen ต้นแบบ
+   ใช้ตัวแปร --cal-* (นิยามไว้บนสุดของไฟล์) เพื่อให้รองรับโหมดมืดได้ */
 .calendar {
   --side-padding: 20px;
   --border-radius: 34px;
@@ -481,6 +542,8 @@ tbody tr:hover { background: var(--hover-bg); }
   transform: translateY(-1px);
 }
 
+/* หน้าจอมือถือ (กว้างไม่เกิน 640px): ย่อระยะห่าง/ตัวอักษร, สลับตารางเป็นการ์ด,
+   ทำให้แถวตัวกรองเรียงต่อกันแนวตั้งแทนแนวนอน */
 @media (max-width: 640px) {
   .page { padding: 16px 12px 40px; }
   .topbar { margin-bottom: 16px; }
