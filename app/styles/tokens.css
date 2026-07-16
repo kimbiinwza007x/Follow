@@ -1,0 +1,94 @@
+/* ตัวแปรสี/ระยะห่างของทั้งเว็บ (โหมดสว่าง) — เปลี่ยนสีธีมทั้งหมดได้จากตรงนี้ที่เดียว */
+:root {
+  color-scheme: light;
+
+  /* ── พื้นหลัง / พื้นผิว ── */
+  --bg: #faf9e5;          /* brand-surface (พื้นหลังอ่อน) */
+  --surface: #fcfcff;     /* btn-default / การ์ด / ช่องกรอก */
+  --border: #dcdce4;      /* border-neutral (ผู้ใช้ไม่ได้ให้ hex — ผมเดาโทนอ่อนให้) */
+
+  /* ── ตัวอักษร ── */
+  --text: #060d26;        /* text-primary (หัวข้อ/เนื้อหาหลัก) */
+  --text-muted: #475272;  /* text-tertiary (คำอธิบาย) */
+  --accent: #1e7d55;      /* brand-primary / text-secondary (ลิงก์, ปุ่มหลัก) */
+
+  /* ── ป้ายสถานะ: แบบสีทึบเต็ม (bg = สี semantic, text = สีตัดกัน) ── */
+  --success-bg: #eaf3de;  --success-text: #3b6d11;
+  --warning-bg: #faeeda;  --warning-text: #854f0b;
+  --danger-bg:  #fcebeb;  --danger-text:  #a32d2d;
+  --purple-bg:  #eeedfe;  --purple-text:  #3c3489;
+  --gray-bg:    #f1efe8;  --gray-text:    #5f5e5a;
+  --blood-bg:   #fcebeb;  --blood-text:   #a32d2d;
+
+  --hover-bg: #f2f1dc;    /* พื้นหลัง hover อ่อนๆ บน brand-surface */
+  --radius: 8px;
+
+  /* ── ปฏิทินเลือกวันที่ ── */
+  --cal-surface: #fcfcff;
+  --cal-select-bg: #f2f1dc;
+  --cal-grad-from: #f2f1dc;
+  --cal-days-bg: #fcfcff;
+  --cal-muted: #707993;
+  --cal-hover: #eceada;
+  --cal-selected-bg: #e5f0d4;   /* tint ของ success */
+  --cal-selected-text: #1e7d55; /* brand-primary */
+
+  /* สีแถบสถานะ */
+--success2-bg: #c0dd97; --success2-text: #27500a;
+--teal-bg: #e1f5ee; --teal-text: #085041;
+--gray2-bg: #d3d1c7; --gray2-text: #2c2c2a;
+}
+
+/* ค่าเดียวกันแต่สำหรับโหมดมืด — ถูกสลับใช้เมื่อ <html> มี attribute data-theme="dark"
+   (ThemeToggle.tsx เป็นคนตั้งค่านี้ตอนกดปุ่มสลับธีม) */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #1a1a18;
+  --surface: #26251f;
+  --border: #55534a;
+  --text: #f0efe9;
+  --text-muted: #a3a196;
+  --accent: #5b9bd9;
+  --success-bg: #1f2e14;
+  --success-text: #a3d477;
+  --warning-bg: #3a2a10;
+  --warning-text: #ffcf8a;
+  --danger-bg: #3a1616;
+  --danger-text: #ff9a9a;
+  --default-bg: #3a3934;
+  --default-text: #d3d1c7;
+  --coral-bg: #3a2318;
+  --coral-text: #ff9c66;
+  --blue-bg: #16273a;
+  --blue-text: #8ec2ff;
+  --purple-bg: #271c3a;
+  --purple-text: #c9a6ff;
+  --orange-bg: #3a2a10;
+  --orange-text: #ffbf6b;
+  --gray-bg: #3a3934;
+  --gray-text: #c7c5ba;
+  --blood-bg: #4a0a10;
+  --blood-text: #ff9a9a;
+  --hover-bg: #2e2d27;
+  --cal-surface: #26251f;
+  --cal-select-bg: #33322c;
+  --cal-grad-from: #201f1b;
+  --cal-days-bg: #26251f;
+  --cal-muted: #6b6a63;
+  --cal-hover: #33322c;
+  --cal-selected-bg: #3a1f22;
+  --cal-selected-text: #ff8a95;
+    /* สี semantic = สีแบรนด์ ใช้ค่าเดียวกับโหมดสว่าง (สีสด อ่านออกบนพื้นเข้ม) */
+  --success-bg: #27500a;  --success-text: #c0dd97;
+  --warning-bg: #633806;  --warning-text: #fac775;
+  --danger-bg:  #791f1f;  --danger-text:  #f7c1c1;
+  --purple-bg:  #3c3489;  --purple-text:  #cecbf6;
+  --gray-bg:    #444441;  --gray-text:    #d3d1c7;
+  --blood-bg:   #791f1f;  --blood-text:   #f7c1c1;
+
+/* สีแถบสถานะ */
+--success2-bg: #3b6d11; --success2-text: #eaf3de;
+--teal-bg: #085041; --teal-text: #9fe1cb;
+--gray2-bg: #2c2c2a; --gray2-text: #b4b2a9;
+
+}

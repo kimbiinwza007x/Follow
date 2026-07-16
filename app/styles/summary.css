@@ -1,0 +1,25 @@
+/* การ์ดสรุปตัวเลข 4 ช่องด้านบนหน้า (งานทั้งหมด/เสร็จ/กำลังทำ/ยังไม่ตอบ) */
+/* การ์ดสรุปตัวเลข 4 ช่องด้านบนหน้า (งานทั้งหมด/เสร็จ/กำลังทำ/ยังไม่ตอบ) */
+.summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.card {
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+.card .label { font-size: 13px; color: var(--text-muted); margin: 0 0 4px; }
+.card .value { font-size: 24px; font-weight: 600; margin: 0; }
+.card.total   .value { color: #3a5fc0; text-shadow: 0 0 14px #a9c2ff; }
+.card.success .value { color: #5a8a12; text-shadow: 0 0 14px #cdeb92; }
+.card.warning .value { color: #a1720a; text-shadow: 0 0 14px #ffe49a; }
+.card.danger  .value { color: #c0271f; text-shadow: 0 0 14px #ffb3b3; }
+
+:root[data-theme="dark"] .card.total   .value { color: #7ea8ff; text-shadow: 0 0 4px #7ea8ff, 0 0 11px #7ea8ff, 0 0 19px #3a6fd8; }
+:root[data-theme="dark"] .card.success .value { color: #a6e13a; text-shadow: 0 0 4px #a6e13a, 0 0 11px #a6e13a, 0 0 19px #6e9b1e; }
+:root[data-theme="dark"] .card.warning .value { color: #ffd23f; text-shadow: 0 0 4px #ffd23f, 0 0 11px #ffd23f, 0 0 19px #cc9c0f; }
+:root[data-theme="dark"] .card.danger  .value { color: #ff4d4d; text-shadow: 0 0 4px #ff4d4d, 0 0 11px #ff4d4d, 0 0 19px #cc1616; }

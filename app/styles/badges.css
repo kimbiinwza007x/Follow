@@ -1,0 +1,42 @@
+/* ป้ายสี (badge/pill) — ชื่อคลาสสีต้องตรงกับที่ badgeClass()/badgexClass() ใน page.tsx
+   คืนค่ามา (success/warning/default/coral/blue/purple/orange/gray/blood)
+   .badge = ทรงเหลี่ยมมนบนตาราง, .pill = ทรงยาวมนบนการ์ดมือถือ */
+.badge {
+  font-size: 12px; padding: 3px 10px; border-radius: 6px;
+  display: inline-block; border: 0.5px solid transparent; font-weight: 500;
+}
+
+.badge.warning { background: var(--warning-bg); color: var(--warning-text); border-color: var(--warning-text); }
+.badge.default { background: var(--default-bg); color: var(--default-text); border-color: var(--border); }
+.badge.coral { background: var(--coral-bg); color: var(--coral-text); border-color: var(--coral-text); }
+.badge.blue { background: var(--blue-bg); color: var(--blue-text); border-color: var(--blue-text); }
+.badge.purple { background: var(--purple-bg); color: var(--purple-text); border-color: var(--purple-text); }
+.badge.orange { background: var(--orange-bg); color: var(--orange-text); border-color: var(--orange-text); }
+.badge.gray { background: var(--gray-bg); color: var(--gray-text); border-color: var(--gray-text); }
+.badge.blood { background: var(--blood-bg); color: var(--blood-text); border-color: var(--blood-text); }
+.badge.success  { background: var(--success-bg);  color: var(--success-text);  border-color: var(--success-text); }
+.badge.success2 { background: var(--success2-bg); color: var(--success2-text); border-color: var(--success2-text); }
+.badge.teal     { background: var(--teal-bg);     color: var(--teal-text);     border-color: var(--teal-text); }
+.badge.gray2    { background: var(--gray2-bg);    color: var(--gray2-text);    border-color: var(--gray2-text); }
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 500;
+  padding: 4px 8px 4px 10px;
+  border-radius: 999px;
+  background: var(--default-bg);
+  color: var(--default-text);
+}
+.pill.success { background: var(--success-bg); color: var(--success-text); }
+.pill.warning { background: var(--warning-bg); color: var(--warning-text); }
+.pill.danger { background: var(--danger-bg); color: var(--danger-text); }
+.pill.default { background: var(--default-bg); color: var(--default-text); }
+.pill.coral { background: var(--coral-bg); color: var(--coral-text); }
+.pill.blue { background: var(--blue-bg); color: var(--blue-text); }
+.pill.purple { background: var(--purple-bg); color: var(--purple-text); }
+.pill.orange { background: var(--orange-bg); color: var(--orange-text); }
+.pill.gray { background: var(--gray-bg); color: var(--gray-text); }
+.pill.blood { background: var(--blood-bg); color: var(--blood-text); }

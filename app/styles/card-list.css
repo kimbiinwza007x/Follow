@@ -1,0 +1,42 @@
+/* รายการแบบการ์ด (มือถือ) — เป็นคนละ element กับตาราง แต่ใช้ข้อมูลชุดเดียวกัน
+   ปกติซ่อนอยู่ (display: none) จะโชว์ก็ต่อเมื่อจอแคบกว่า 640px (ดู responsive.css) */
+.card-list { display: none; flex-direction: column; gap: 8px; }
+.task-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+.task-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.task-card-top .pill { flex-shrink: 0; white-space: nowrap; }
+.task-card-org {
+  font-size: 15px;
+  font-weight: 500;
+  margin: 0;
+  line-height: 1.4;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.task-card-topic { font-size: 13px; color: var(--text-muted); margin: 6px 0 0; }
+.task-card-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+  gap: 8px;
+}
+.task-card-bottom .muted { margin: 0; }
+.task-card-actions { display: flex; gap: 4px; flex-shrink: 0; }
+.task-card-actions button { padding: 4px 8px; font-size: 12px; }
+
+/* แถวป้ายสี (pill) ในการ์ด — สไตล์สีของ .pill เองอยู่ใน badges.css */
+.pill-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
