@@ -27,7 +27,18 @@ export default function TaskTable({ tasks, onEdit, onDelete }: TaskTableProps) {
         <tbody>
           {tasks.map((t) => (
             <tr key={t.rowIndex}>
-              <td>{t['หน่วยงาน']}</td>
+              <td style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                <span>{t['หน่วยงาน']}</span>
+                <button 
+                    onClick={() => {
+                      navigator.clipboard.writeText(t['หน่วยงาน']);
+                    }}
+                    style={{ cursor: 'pointer', padding: '2px 6px', fontSize: '0.8em' }}
+                    title="คัดลอก"
+                  >
+                    Copy
+                  </button>
+              </td>
               <td>{t['หัวข้อ']}</td>
               <td><span className={`badge ${statusBadgeClass(t['สถานะ'])}`}>{t['สถานะ']}</span></td>
               <td><span className={`badge ${answerBadgeClass(t['ตอบหรือยัง'])}`}>{t['ตอบหรือยัง']}</span></td>
