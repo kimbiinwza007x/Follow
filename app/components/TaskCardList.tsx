@@ -7,15 +7,22 @@ type TaskCardListProps = {
   tasks: Task[];
   onEdit: (task: Task) => void;
   onDelete: (rowIndex: number) => void;
+  onCopy: () => void;
 };
 
-export default function TaskCardList({ tasks, onEdit, onDelete }: TaskCardListProps) {
+export default function TaskCardList({ tasks, onEdit, onDelete ,onCopy}: TaskCardListProps) {
   return (
     <section className="card-list">
       {tasks.map((t) => (
         <div className="task-card" key={t.rowIndex}>
           <div className="task-card-top">
-            <p className="task-card-org">{t['หน่วยงาน']}</p>
+            <div className="task-card-org-row">
+              <p className="task-card-org">{t['หน่วยงาน']}</p>
+              <button className="copy-btn" onClick={() => { navigator.clipboard.writeText(t['หน่วยงาน']); onCopy(); }} title="คัดลอก">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+                คัดลอก
+              </button>
+            </div>
             {/* ป้าย "ตอบหรือยัง" อยู่มุมขวาบน ติดกับชื่อหน่วยงาน */}
             {t['ตอบหรือยัง'] && <span className={`pill ${answerBadgeClass(t['ตอบหรือยัง'])}`}>{t['ตอบหรือยัง']}</span>}
           </div>

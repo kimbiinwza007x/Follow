@@ -14,16 +14,35 @@
   gap: 8px;
 }
 .task-card-top .pill { flex-shrink: 0; white-space: nowrap; }
+.task-card-org-row { display: flex; align-items: center; gap: 6px; min-width: 0; flex: 1; }
 .task-card-org {
   font-size: 15px;
   font-weight: 500;
   margin: 0;
   line-height: 1.4;
   min-width: 0;
+  flex: 1;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
+.copy-btn {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap; 
+  cursor: pointer;
+  padding: 3px 8px;
+  font-size: 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--accent);
+  background: var(--surface);
+}
+.copy-btn:hover { background: var(--hover-bg); }
+.copy-btn svg { width: 14px; height: 14px; flex-shrink: 0; }
+
 .task-card-topic { font-size: 13px; color: var(--text-muted); margin: 6px 0 0; }
 .task-card-bottom {
   display: flex;

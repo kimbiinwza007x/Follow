@@ -13,6 +13,9 @@ import FiltersBar from './components/FiltersBar';
 import TaskTable from './components/TaskTable';
 import TaskCardList from './components/TaskCardList';
 import TaskFormModal from './components/TaskFormModal';
+import { useToast } from './hooks/useToast';
+import Toast from './components/Toast';
+
 
 export default function DashboardPage() {
   // สถานะของฟอร์มเพิ่ม/แก้ไขงาน (popup) — editingTask = null คือโหมดเพิ่มใหม่
@@ -44,6 +47,7 @@ export default function DashboardPage() {
     setEditingTask(null);
   }
 
+  const { toastMessage, showToast } = useToast();
   // กด "ลบ" ในตาราง/การ์ด — ถามยืนยันก่อน แล้วค่อยเรียก DELETE
   async function handleDelete(rowIndex: number) {
     if (!confirm('ต้องการลบรายการนี้ใช่หรือไม่?')) return;
@@ -70,6 +74,7 @@ export default function DashboardPage() {
           <ThemeToggle />
           <button onClick={() => loadTasks()}>รีเฟรชข้อมูล</button>
           <button className="primary" onClick={openAddModal}>+ เพิ่มงาน</button>
+          <Toast message={toastMessage} />
         </div>
       </header>
 
@@ -96,8 +101,8 @@ export default function DashboardPage() {
         onReset={filters.resetFilters}
       />
 
-      <TaskTable tasks={filters.filtered} onEdit={openEditModal} onDelete={handleDelete} />
-      <TaskCardList tasks={filters.filtered} onEdit={openEditModal} onDelete={handleDelete} />
+      <TaskTable tasks={filters.filtered} onEdit={openEditModal} onDelete={handleDelete} onCopy={() => showToast('คัดลอกแล้ว')} />
+      <TaskCardList tasks={filters.filtered} onEdit={openEditModal} onDelete={handleDelete} onCopy={() => showToast('คัดลอกแล้ว')} />
 
       <TaskFormModal
         open={modalOpen}
@@ -109,4 +114,5 @@ export default function DashboardPage() {
       />
     </div>
   );
+  
 }

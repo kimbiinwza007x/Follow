@@ -14,13 +14,18 @@
   .card { padding: 10px 12px; }
   .card .value { font-size: 20px; }
 
-  .filters { flex-direction: column; align-items: stretch; }
-  .filters select,
-  .filters input,
-  .filters > button {
-    width: 100%;
-    min-width: 0;
-  }
+.filters { flex-direction: column; align-items: stretch; }
+.filters-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.filters-grid .slicer-trigger { width: 100%; min-width: 0; }
+.filters input,
+.filters > button {
+  width: 100%;
+  min-width: 0;
+}
 
   table { font-size: 12px; }
   th, td { padding: 8px 6px; }

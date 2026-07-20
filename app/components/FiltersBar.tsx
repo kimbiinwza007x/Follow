@@ -46,10 +46,12 @@ export default function FiltersBar({
 }: FiltersBarProps) {
   return (
     <section className="filters">
+      <div className="filters-grid">
       <MultiSelectFilter label="สถานะ" options={statusOptions} selected={filterStatuses} onChange={setFilterStatuses} />
       <MultiSelectFilter label="ตอบหรือยัง" options={filterAnswerOptions} selected={filterAnswers} onChange={setFilterAnswers} />
       <MultiSelectFilter label="ผู้รับผิดชอบ" options={personOptions} selected={filterPersons} onChange={setFilterPersons} />
       <MultiSelectFilter label="หัวข้อ" options={filterTopicOptions} selected={filterTopics} onChange={setFilterTopics} />
+      </div>
       <input
         type="text"
         placeholder="ค้นหาหน่วยงาน"

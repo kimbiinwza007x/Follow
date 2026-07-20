@@ -15,6 +15,7 @@
 }
 .filters input { flex: 1; min-width: 200px; }
 
+.filters-grid { display: contents; }
 /* ตัวกรองแบบ slicer (MultiSelectFilter.tsx) — ปุ่ม dropdown ที่กดแล้วเด้งกล่อง checkbox
    ลงมาติดกับปุ่ม (ไม่ใช่ popup กลางจอ) ใช้คลาสแยกเฉพาะ (slicer-*) ไม่ปนกับที่อื่น */
 .slicer { position: relative; }
