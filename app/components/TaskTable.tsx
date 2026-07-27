@@ -18,6 +18,7 @@ export default function TaskTable({ tasks, onEdit, onDelete ,onCopy}: TaskTableP
         <thead>
           <tr>
             <th>หน่วยงาน</th>
+            <th>ชื่อไลน์</th>
             <th>หัวข้อ</th>
             <th>สถานะ</th>
             <th>ตอบหรือยัง</th>
@@ -39,6 +40,19 @@ export default function TaskTable({ tasks, onEdit, onDelete ,onCopy}: TaskTableP
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
                   คัดลอก
                 </button>
+              </td>
+              <td style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                <span>{t['ชื่อไลน์']}</span>
+                {t['ชื่อไลน์'] && (
+                  <button
+                    className="copy-btn"
+                    onClick={() => { navigator.clipboard.writeText(t['ชื่อไลน์']); onCopy(); }}
+                    title="คัดลอก"
+                  >
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+                    คัดลอก
+                  </button>
+                )}
               </td>
               <td>{t['หัวข้อ']}</td>
               <td><span className={`badge ${statusBadgeClass(t['สถานะ'])}`}>{t['สถานะ']}</span></td>
