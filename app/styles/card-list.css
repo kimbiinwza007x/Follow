@@ -21,7 +21,7 @@
   margin: 0;
   line-height: 1.4;
   min-width: 0;
-  flex: 1;
+  flex: 0 1 auto;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
