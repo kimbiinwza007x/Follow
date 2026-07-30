@@ -76,3 +76,24 @@ button:disabled { opacity: 0.6; cursor: not-allowed; }
   border-color: #4a0a10;
   color: #fff;
 }
+
+/* ปุ่ม "+" เพิ่มงาน — ย้ายมาอยู่แถวล่างสุดของรายการ (แทนปุ่ม + เพิ่มงาน มุมบน) */
+.add-row-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  margin-top: 8px;
+  padding: 10px;
+  font-size: 20px;
+  line-height: 1;
+  background: var(--accent);
+  color: #fff;
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
+}
+.add-row-btn:hover {
+  background: #80d897;
+  border-color: #80d897;
+  color: #05010e;
+}

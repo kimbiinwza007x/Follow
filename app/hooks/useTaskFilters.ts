@@ -7,14 +7,24 @@ import { useMemo, useState } from 'react';
 import { Task } from '@/lib/types';
 import { parseInputDate, parseTaskDate } from '@/lib/format';
 
+// คืนค่าวันที่วันนี้แบบ "yyyy-mm-dd" (รูปแบบเดียวกับ filterDateFrom/filterDateTo)
+function getTodayInputValue(): string {
+  const d = new Date();
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${y}-${m}-${day}`;
+}
+
 export function useTaskFilters(tasks: Task[]) {
   // ค่าตัวกรองต่างๆ ที่ผู้ใช้เลือกอยู่ตอนนี้ (เลือกได้หลายค่าพร้อมกัน ยกเว้นช่วงวันที่/คำค้นหา)
+  // ช่วงวันที่เริ่มต้นเป็น "วันนี้" ทั้งคู่ เพื่อให้เปิดหน้ามาแล้วเห็นแค่งานของวันนี้ก่อน
   const [filterStatuses, setFilterStatuses] = useState<string[]>([]);
   const [filterAnswers, setFilterAnswers] = useState<string[]>([]);
   const [filterPersons, setFilterPersons] = useState<string[]>([]);
   const [filterTopics, setFilterTopics] = useState<string[]>([]);
-  const [filterDateFrom, setFilterDateFrom] = useState('');
-  const [filterDateTo, setFilterDateTo] = useState('');
+  const [filterDateFrom, setFilterDateFrom] = useState(getTodayInputValue());
+  const [filterDateTo, setFilterDateTo] = useState(getTodayInputValue());
   const [search, setSearch] = useState('');
 
   // รายการค่า "สถานะ" ที่มีอยู่จริงในข้อมูล (ใช้เติม option ในตัวกรอง)

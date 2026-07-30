@@ -35,9 +35,6 @@ export default function TaskCardList({ tasks, onEdit, onDelete ,onCopy}: TaskCar
           </div>
           <div className="task-card-bottom">
             <span className="muted">{t['ผู้รับผิดชอบ']}{t['ผู้รับผิดชอบ'] && t['วันที่'] ? ' · ' : ''}{t['วันที่']}</span>
-            <div className="task-card-actions">
-              <button className="btn-edit" onClick={() => onEdit(t)}>แก้ไข</button>
-            </div>
           </div>
         </div>
       ))}

@@ -21,7 +21,6 @@ export default function TaskTable({ tasks, onEdit, onDelete, onCopy }: TaskTable
         <span className="col-person">ผู้รับผิดชอบ</span>
         <span className="col-topic">หัวข้อ</span>
         <span className="col-date">วันที่</span>
-        <span className="col-actions"></span>
       </div>
       <div className="table-rows">
         {tasks.map((t) => (
@@ -47,9 +46,6 @@ export default function TaskTable({ tasks, onEdit, onDelete, onCopy }: TaskTable
             <span className="col-person">{t['ผู้รับผิดชอบ']}</span>
             <span className="col-topic">{t['หัวข้อ']}</span>
             <span className="col-date">{t['วันที่']}</span>
-            <span className="col-actions row-actions">
-              <button className="btn-edit" onClick={() => onEdit(t)}>แก้ไข</button>
-            </span>
           </div>
         ))}
       </div>

@@ -73,7 +73,6 @@ export default function DashboardPage() {
         <div className="topbar-actions">
           <ThemeToggle />
           <button onClick={() => loadTasks()}>รีเฟรชข้อมูล</button>
-          <button className="primary" onClick={openAddModal}>+ เพิ่มงาน</button>
           <Toast message={toastMessage} />
         </div>
       </header>
@@ -103,6 +102,8 @@ export default function DashboardPage() {
 
       <TaskTable tasks={filters.filtered} onEdit={openEditModal} onDelete={handleDelete} onCopy={() => showToast('คัดลอกแล้ว')} />
       <TaskCardList tasks={filters.filtered} onEdit={openEditModal} onDelete={handleDelete} onCopy={() => showToast('คัดลอกแล้ว')} />
+
+      <button type="button" className="add-row-btn" onClick={openAddModal} title="เพิ่มงาน">+</button>
 
       <TaskFormModal
         open={modalOpen}
