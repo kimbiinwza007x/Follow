@@ -45,33 +45,52 @@ function getClient(): sheets_v4.Sheets {
   return sheetsClient;
 }
 
-// หาชื่อ sheet (แท็บ) และเลข sheetId ของแท็บแรกในไฟล์ Google Sheet
-// จำเป็นต้องรู้ "ชื่อแท็บ" ก่อนถึงจะอ้างอิง range (เช่น "7/2026!A2:J") ได้ถูกต้อง
-async function getSheetInfo(): Promise<{ name: string; id: number }> {
-  if (cachedSheetName && cachedSheetId !== null) {
-    return { name: cachedSheetName, id: cachedSheetId };
-  }
+// ชื่อแท็บของเดือน/ปี ห่างจากเดือนปัจจุบันตาม offset เช่น "8/2026" (เดือนไม่เติมเลข 0 นำหน้า
+// ตรงกับที่ตั้งชื่อแท็บไว้จริง) offset = 0 คือเดือนนี้, -1 คือเดือนที่แล้ว, +1 คือเดือนหน้า
+// ทุกเดือนจะมีแท็บแยกกันในไฟล์เดียวกัน (เช่น "7/2026", "8/2026", "9/2026", ...)
+function getSheetTitleForOffset(offset: number): string {
+  const now = new Date();
+  const d = new Date(now.getFullYear(), now.getMonth() + offset, 1);
+  return `${d.getMonth() + 1}/${d.getFullYear()}`;
+}
+
+function getCurrentSheetTitle(): string {
+  return getSheetTitleForOffset(0);
+}
+
+// ดึงรายชื่อแท็บทั้งหมดที่มีอยู่จริงในไฟล์ (properties ของทุกแท็บ)
+async function listAllSheets(): Promise<sheets_v4.Schema$Sheet[]> {
   const sheets = getClient();
   const meta = await sheets.spreadsheets.get({ spreadsheetId: SPREADSHEET_ID });
-  const props = meta.data.sheets![0].properties!;
+  return meta.data.sheets || [];
+}
+
+// หาชื่อ sheet (แท็บ) และเลข sheetId ของแท็บที่ตรงกับเดือน/ปีปัจจุบัน
+// จำเป็นต้องรู้ "ชื่อแท็บ" ก่อนถึงจะอ้างอิง range (เช่น "8/2026!A2:J") ได้ถูกต้อง
+// ถ้ายังไม่มีแท็บของเดือนนี้ (เช่น ยังไม่ได้สร้างไว้ล่วงหน้า) จะ fallback ไปใช้แท็บแรกสุดในไฟล์แทน
+// แคชไว้ตาม "ชื่อแท็บที่ต้องการ" ด้วย เพื่อให้พอข้ามเดือน (เว็บรันข้ามเที่ยงคืนวันสิ้นเดือน) จะดึงแท็บใหม่ให้อัตโนมัติ
+async function getSheetInfo(): Promise<{ name: string; id: number }> {
+  const wantedTitle = getCurrentSheetTitle();
+  if (cachedSheetName === wantedTitle && cachedSheetId !== null) {
+    return { name: cachedSheetName, id: cachedSheetId };
+  }
+  const allSheets = await listAllSheets();
+  const matched = allSheets.find((s) => s.properties?.title === wantedTitle);
+  if (!matched) {
+    console.warn(`ไม่พบแท็บ "${wantedTitle}" ในชีต — ใช้แท็บแรกสุดแทนไปก่อน`);
+  }
+  const props = (matched || allSheets[0]).properties!;
   cachedSheetName = props.title!;
   cachedSheetId = props.sheetId!;
   return { name: cachedSheetName, id: cachedSheetId };
 }
 
-// ดึงรายการงานทั้งหมดจากชีต (ตั้งแต่แถว 2 เป็นต้นไป เพราะแถว 1 คือหัวตาราง)
-export async function listTasks(): Promise<Task[]> {
-  const sheets = getClient();
-  const { name: sheetName } = await getSheetInfo();
-  const result = await sheets.spreadsheets.values.get({
-    spreadsheetId: SPREADSHEET_ID,
-    range: `${sheetName}!A2:J`,
-  });
-  const rows = result.data.values || [];
+// แปลงแถวดิบจากชีต (ของแท็บ sheetName หนึ่งแท็บ) ให้เป็น Task[] พร้อมกรองแถวว่างทิ้ง
+function rowsToTasks(rows: string[][], sheetName: string): Task[] {
   return rows
     .map((row, i) => {
       // rowIndex = เลขแถวจริงในชีต (แถวแรกของข้อมูลคือแถวที่ 2)
-      const task = { rowIndex: i + 2 } as Task;
+      const task = { rowIndex: i + 2, sheet: sheetName } as Task;
       HEADERS.forEach((h, idx) => {
         task[h] = row[idx] || '';
       });
@@ -80,6 +99,39 @@ export async function listTasks(): Promise<Task[]> {
     // ตัดแถวที่ว่างเปล่าล้วนๆ ทิ้ง (เช่น แถวที่เคยถูก "ลบ" ไว้ หรือแถวบัฟเฟอร์เปล่าท้ายชีต)
     // ไม่งั้นหน้าเว็บจะโชว์แถวว่างๆ ปนอยู่ในตาราง
     .filter((task) => HEADERS.some((h) => task[h]));
+}
+
+// ดึงรายการงานทั้งหมด รวมจากแท็บเดือนที่แล้ว + เดือนนี้ + เดือนหน้า (เอาเฉพาะแท็บที่มีอยู่จริงในไฟล์)
+// เดือนที่แล้ว/เดือนหน้า จะดึงมาแสดงได้อย่างเดียว (แก้ไข/ลบ ยังใช้ได้แค่กับงานเดือนนี้เท่านั้น
+// ผ่าน updateTask/clearTask ที่ยังอ้างอิงแท็บเดือนปัจจุบันเสมอ)
+export async function listTasks(): Promise<Task[]> {
+  const sheets = getClient();
+  const allSheets = await listAllSheets();
+
+  const wantedTitles = [
+    getSheetTitleForOffset(-1),
+    getSheetTitleForOffset(0),
+    getSheetTitleForOffset(1),
+  ];
+  const existingTitles = wantedTitles.filter((title) =>
+    allSheets.some((s) => s.properties?.title === title)
+  );
+
+  const results = await Promise.all(
+    existingTitles.map((sheetName) =>
+      sheets.spreadsheets.values.get({
+        spreadsheetId: SPREADSHEET_ID,
+        range: `${sheetName}!A2:J`,
+      })
+    )
+  );
+
+  const allTasks: Task[] = [];
+  results.forEach((result, idx) => {
+    const rows = (result.data.values || []) as string[][];
+    allTasks.push(...rowsToTasks(rows, existingTitles[idx]));
+  });
+  return allTasks;
 }
 
 // เช็คว่าแถวนี้ว่างเปล่าทั้งแถวหรือไม่ (ทุกคอลัมน์ไม่มีค่า)

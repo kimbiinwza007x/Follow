@@ -14,7 +14,7 @@ export default function TaskCardList({ tasks, onEdit, onDelete ,onCopy}: TaskCar
   return (
     <section className="card-list">
       {tasks.map((t) => (
-        <div className="task-card" key={t.rowIndex}>
+        <div className="task-card" key={`${t.sheet}-${t.rowIndex}`}>
           <div className="task-card-top">
             <div className="task-card-org-row">
               <p className="task-card-org">{t['หน่วยงาน']}</p>

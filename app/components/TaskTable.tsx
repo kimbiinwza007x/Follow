@@ -24,7 +24,7 @@ export default function TaskTable({ tasks, onEdit, onDelete, onCopy }: TaskTable
       </div>
       <div className="table-rows">
         {tasks.map((t) => (
-          <div className="table-row" key={t.rowIndex}>
+          <div className="table-row" key={`${t.sheet}-${t.rowIndex}`}>
             <span className="col-org">
               <span className="cell-text">{t['หน่วยงาน']}</span>
               <button className="copy-btn" onClick={() => { navigator.clipboard.writeText(t['หน่วยงาน']); onCopy(); }} title="คัดลอก">

@@ -22,4 +22,6 @@ export type TaskInput = Record<Header, string>;
 
 // ข้อมูล 1 งาน แบบที่มีเลขแถวในชีตติดมาด้วย (rowIndex) ใช้ตอน "อ่าน" ข้อมูลจากชีต
 // เลขแถวนี้จำเป็นตอนจะแก้ไข/ลบ เพื่อบอกว่าจะเขียนทับแถวไหน
-export type Task = TaskInput & { rowIndex: number };
+// sheet = ชื่อแท็บที่ดึงแถวนี้มา (เช่น "8/2026") จำเป็นเพราะตอนนี้ดึงข้อมูลจากหลายแท็บ/เดือนมารวมกัน
+// rowIndex อย่างเดียวไม่พอจะระบุแถวได้ เพราะแท็บต่างเดือนมี rowIndex ซ้ำกันได้ (เช่น แถว 2 ของทั้งคู่)
+export type Task = TaskInput & { rowIndex: number; sheet: string };
